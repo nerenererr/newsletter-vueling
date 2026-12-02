@@ -1,24 +1,104 @@
 const popup = document.createElement('div');
 popup.innerHTML = `
     <button class="vlg-close-button">&times;</button>
-    <h2 class="vlg-title">Suscríbete a la newsletter</h2>
-    <p class="vlg-description">Lorem ipsum no se que</p>
+    <h2 class="vlg-title">Vuela más, paga menos</h2>
+    <p class="vlg-description">Suscríbete a nuestra newsletter y recibe antes que nadie ofertas exclusivas, descuentos y novedades sobre nuestros destinos.</p>
     <input type="email" class="vlg-email" placeholder="ejemplo@correo.com">
-    <a href="https://www.vueling.com/es/servicios-vueling/mas-servicios-vueling/newsletter-vuela" class="vlg-link">Más</a>
+    <p class="vlg-error"></p>
+    <a href="https://www.vueling.com/es/servicios-vueling/mas-servicios-vueling/newsletter-vuela" class="vlg-link">Suscribirme</a>
 `;
 popup.id = 'vlg-popup';
+const emailInput = popup.querySelector('.vlg-email');
+const errorMessage = popup.querySelector('.vlg-error');
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const subscribe = popup.querySelector('.vlg-link');
+subscribe.addEventListener('click', (event) => {
+    const email = emailInput.value.trim();
+    if (!emailRegex.test(email)) {
+        event.preventDefault();
+        errorMessage.textContent = 'Introduce un email válido (ej.: nombre@correo.com)';
+    } else {
+        errorMessage.textContent = '';
+    }
+});
+
 const style = document.createElement('style');
 style.textContent =`
     #vlg-popup {
         position: fixed;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+        width: 380px;
         right: 24px;
         bottom: 24px;
         padding: 20px;
+        font-family: VuelingPilcrow, Arial, sans-serif;
         background-color: #ffffff;
         border-radius: 16px;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
         z-index: 9999;
     }
+
+    #vlg-popup * {
+        box-sizing: border-box;
+    }
     
+    .vlg-close-button {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        font-size: 24px;
+        color: #333333;
+        border: none;
+        background-color: transparent;
+        cursor: pointer;
+    }
+
+    .vlg-title {
+        color: #333333;
+        font-weight: bold;
+        font-size: 24px;
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    .vlg-description {
+        color: rgb(51, 51, 51);
+        font-family: SourceSansPro, Arial, sans-serif;
+        font-size: 18px;
+    }
+
+    .vlg-email {
+        padding: 20px;
+        border-radius: 16px;
+        border: 1px solid #898989;
+        font-family: inherit;
+        width: 100%;
+    }
+
+    .vlg-error {
+        color: red;
+    }
+
+    .vlg-link {
+        display: block;
+        text-align: center;
+        background-color: rgb(255, 240, 0);
+        color: #333333;
+        font-weight: 500;
+        text-decoration: none;
+        text-transform: uppercase;
+        font-family: inherit;
+        padding: 20px;
+        border-radius: 22px;  
+        width: 100%;
+    }
+    
+    .vlg-link:hover {
+        background-color: rgb(250, 243, 146);
+    }
 `;
 document.head.appendChild(style);
 document.body.appendChild(popup);
