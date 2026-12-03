@@ -14,10 +14,14 @@ popup.innerHTML = `
     <a href="https://www.vueling.com/es/servicios-vueling/mas-servicios-vueling/newsletter-vuela" class="vlg-link">Suscribirme</a>
 `;
 popup.id = 'vlg-popup';
+
+const closeButton = popup.querySelector('.vlg-close-button');
 const emailInput = popup.querySelector('.vlg-email');
 const errorMessage = popup.querySelector('.vlg-error');
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const subscribe = popup.querySelector('.vlg-link');
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 subscribe.addEventListener('click', (event) => {
     const email = emailInput.value.trim();
     if (!emailRegex.test(email)) {
@@ -27,6 +31,10 @@ subscribe.addEventListener('click', (event) => {
         errorMessage.textContent = '';
     }
 });
+
+emailInput.addEventListener('input', () => {
+        errorMessage.textContent = '';
+    });
 
 const style = document.createElement('style');
 style.textContent =`
