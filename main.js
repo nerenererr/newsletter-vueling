@@ -1,3 +1,9 @@
+if (document.getElementById('vlg-popup') || window.vlgPopupScheduled) {
+        console.log('El pop-up ya existe o ya está programado.');
+        return;
+    }
+    window.vlgPopupScheduled = true;
+
 const popup = document.createElement('div');
 popup.innerHTML = `
     <button class="vlg-close-button">&times;</button>
